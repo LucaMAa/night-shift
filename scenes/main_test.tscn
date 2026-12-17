@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://ccpk5jngi1vm5"]
+
+[ext_resource type="PackedScene" uid="uid://b8adf75y6euvb" path="res://scenes/player.tscn" id="1_pmgw1"]
+
+[sub_resource type="Environment" id="Environment_dqvkf"]
+background_mode = 1
+background_color = Color(0.0101124495, 0.011586069, 0.044192165, 1)
+
+[node name="MainTest" type="Node3D" unique_id=552606431]
+
+[node name="CSGBox3D" type="CSGBox3D" parent="." unique_id=1684182159]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 0)
+use_collision = true
+size = Vector3(20, 0.2, 20)
+
+[node name="Player" parent="." unique_id=1801318763 instance=ExtResource("1_pmgw1")]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=797420890]
+environment = SubResource("Environment_dqvkf")

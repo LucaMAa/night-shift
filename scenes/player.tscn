@@ -1,0 +1,53 @@
+[gd_scene format=3 uid="uid://b8adf75y6euvb"]
+
+[ext_resource type="Script" uid="uid://dmoq5440bs0ud" path="res://scripts/player.gd" id="1_3vyb7"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_dqvkf"]
+radius = 0.4
+height = 1.8
+
+[node name="Player" type="CharacterBody3D" unique_id=1801318763]
+script = ExtResource("1_3vyb7")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=571547007]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+shape = SubResource("CapsuleShape3D_dqvkf")
+
+[node name="Head" type="Node3D" parent="." unique_id=1829816468]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, 0)
+
+[node name="Camera3D" type="Camera3D" parent="Head" unique_id=178485465]
+
+[node name="Flashlight" type="SpotLight3D" parent="Head/Camera3D" unique_id=1354703183]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.25, -0.4, -0.3)
+light_color = Color(1, 0.9647059, 0.8784314, 1)
+light_energy = 3.0
+shadow_enabled = true
+spot_range = 22.0
+spot_angle = 32.0
+spot_angle_attenuation = 1.5
+
+[node name="InteractRay" type="RayCast3D" parent="Head/Camera3D" unique_id=1615687384]
+target_position = Vector3(0, -1, -2.5)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=611981512]
+
+[node name="InteractLabel" type="Label" parent="CanvasLayer" unique_id=1724464363]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -20.0
+offset_top = -23.0
+offset_right = 20.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_font_sizes/font_size = 25
+
+[node name="MissionLabel" type="Label" parent="CanvasLayer" unique_id=69477282]
+offset_left = 24.0
+offset_top = 24.0
+offset_right = 64.0
+offset_bottom = 47.0
+theme_override_font_sizes/font_size = 22

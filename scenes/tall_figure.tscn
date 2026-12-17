@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://b0tuhiyw5akak"]
+
+[ext_resource type="Script" uid="uid://baasal4h611tg" path="res://scenes/jumpscare_figure.gd" id="1_5i2t6"]
+[ext_resource type="PackedScene" uid="uid://pfxxobx1a51h" path="res://assets/models/tall_monster.glb" id="2_monster"]
+
+[node name="TallFigure" type="Node3D" unique_id=929779746]
+script = ExtResource("1_5i2t6")
+
+[node name="tall_monster" parent="." unique_id=725465042 instance=ExtResource("2_monster")]
+
+[node name="ScareSound" type="AudioStreamPlayer3D" parent="." unique_id=678710133]

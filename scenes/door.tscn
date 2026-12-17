@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://b6bt5t54p3dvy"]
+
+[ext_resource type="Script" uid="uid://earr3ienkb08" path="res://scripts/door.gd" id="1_hpvv5"]
+[ext_resource type="PackedScene" uid="uid://cs6v1dpqovlc6" path="res://assets/models/door.glb" id="2_uvdjg"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_lsdna"]
+size = Vector3(1, 2.1582031, 0.08)
+
+[node name="Door" type="Node3D" unique_id=1479042870 groups=["interactable"]]
+script = ExtResource("1_hpvv5")
+
+[node name="Hinge" type="Node3D" parent="." unique_id=380041807]
+
+[node name="door" parent="Hinge" unique_id=1346259161 instance=ExtResource("2_uvdjg")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0, 0)
+
+[node name="DoorBody" type="StaticBody3D" parent="Hinge" unique_id=57445329]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Hinge/DoorBody" unique_id=575353895]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 1.0664063, 0)
+shape = SubResource("BoxShape3D_lsdna")

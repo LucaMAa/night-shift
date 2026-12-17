@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://bp3hgsayobn8h"]
+
+[ext_resource type="PackedScene" uid="uid://ma315omrf2qp" path="res://assets/models/generator.glb" id="1_5yxne"]
+[ext_resource type="Script" uid="uid://dkkvsubbrrl5k" path="res://scripts/generator.gd" id="1_w5vnv"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_dqvkf"]
+size = Vector3(0.7, 0.73461914, 0.5)
+
+[node name="Generator" type="Node3D" unique_id=715402862 groups=["interactable"]]
+script = ExtResource("1_w5vnv")
+
+[node name="generator" parent="." unique_id=301665837 instance=ExtResource("1_5yxne")]
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=962857683]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=995089842]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.39294434, 0)
+shape = SubResource("BoxShape3D_dqvkf")
