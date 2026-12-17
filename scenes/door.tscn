@@ -15,6 +15,7 @@ script = ExtResource("1_hpvv5")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0, 0)
 
 [node name="DoorBody" type="StaticBody3D" parent="Hinge" unique_id=57445329]
+collision_layer = 2
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Hinge/DoorBody" unique_id=575353895]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 1.0664063, 0)

@@ -1,0 +1,36 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/bush_variant_a.glb" id="1_bush_a"]
+[ext_resource type="PackedScene" path="res://assets/models/bush_variant_b.glb" id="2_bush_b"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_BushA"]
+height = 1.2
+radius = 0.72
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_BushB"]
+height = 1.4
+radius = 0.68
+
+[node name="Bushes" type="Node3D"]
+
+[node name="BushVariantA" type="Node3D" parent="."]
+position = Vector3(-1.25, 0, 0)
+
+[node name="Model" parent="BushVariantA" instance=ExtResource("1_bush_a")]
+
+[node name="Collision" type="StaticBody3D" parent="BushVariantA"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="BushVariantA/Collision"]
+position = Vector3(0, 0.6, 0)
+shape = SubResource("CylinderShape3D_BushA")
+
+[node name="BushVariantB" type="Node3D" parent="."]
+position = Vector3(1.25, 0, 0)
+
+[node name="Model" parent="BushVariantB" instance=ExtResource("2_bush_b")]
+
+[node name="Collision" type="StaticBody3D" parent="BushVariantB"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="BushVariantB/Collision"]
+position = Vector3(0, 0.7, 0)
+shape = SubResource("CylinderShape3D_BushB")

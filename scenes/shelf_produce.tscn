@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://b8v07q4wp8kly"]
+
+[ext_resource type="PackedScene" uid="uid://bkoevkap1raj2" path="res://assets/models/shelf_produce.glb" id="1_model"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_produce"]
+size = Vector3(1.6, 1.9, 0.7)
+
+[node name="ShelfProduce" type="Node3D" unique_id=111009992]
+
+[node name="Model" parent="." unique_id=1646192864 instance=ExtResource("1_model")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)
+
+[node name="Collision" type="StaticBody3D" parent="." unique_id=1530031548]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Collision" unique_id=1878342535]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.95, 0)
+shape = SubResource("BoxShape3D_produce")

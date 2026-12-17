@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://caen52c25kqmt"]
+
+[ext_resource type="PackedScene" uid="uid://bfqluk6xwre0y" path="res://assets/models/shelf_cold_drinks.glb" id="1_model"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_cold"]
+size = Vector3(1.4868164, 2.5721679, 0.75)
+
+[node name="ShelfColdDrinks" type="Node3D" unique_id=2121843945]
+
+[node name="Model" parent="." unique_id=53003284 instance=ExtResource("1_model")]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0)
+
+[node name="Collision" type="StaticBody3D" parent="." unique_id=43610447]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Collision" unique_id=866157636]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.006591797, 1.2860839, 0)
+shape = SubResource("BoxShape3D_cold")

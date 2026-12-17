@@ -1,0 +1,30 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/forest_boundary.gd" id="1_forest_script"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_SideBoundary"]
+size = Vector3(1, 7, 40)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_EndBoundary"]
+size = Vector3(40, 7, 1)
+
+[node name="ForestBoundary" type="Node3D"]
+script = ExtResource("1_forest_script")
+
+[node name="Collisions" type="StaticBody3D" parent="."]
+
+[node name="WestCollisionShape" type="CollisionShape3D" parent="Collisions"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19.5, 3, 0)
+shape = SubResource("BoxShape3D_SideBoundary")
+
+[node name="EastCollisionShape" type="CollisionShape3D" parent="Collisions"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.5, 3, 0)
+shape = SubResource("BoxShape3D_SideBoundary")
+
+[node name="SouthCollisionShape" type="CollisionShape3D" parent="Collisions"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, -19.5)
+shape = SubResource("BoxShape3D_EndBoundary")
+
+[node name="NorthCollisionShape" type="CollisionShape3D" parent="Collisions"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, 19.5)
+shape = SubResource("BoxShape3D_EndBoundary")

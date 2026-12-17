@@ -1,0 +1,20 @@
+{
+  "cards": [
+    {
+      "heading": "UN TURNO QUALUNQUE",
+      "story": "Una strada deserta. Un'insegna tremola nella notte.\nHai accettato il turno per sostituire il proprietario."
+    },
+    {
+      "heading": "IL POSTO È TUO",
+      "story": "È sparito senza spiegazioni. Prima di andarsene, ti ha lasciato una sola raccomandazione."
+    },
+    {
+      "heading": "DOPO MEZZANOTTE",
+      "story": "«Se salta la corrente, riaccendi il generatore.\nNon avventurarti nel magazzino.»"
+    },
+    {
+      "heading": "IL TURNO COMINCIA",
+      "story": "La mezzanotte è passata. Le luci si spengono.\nSolo un paio restano accese, deboli e instabili."
+    }
+  ]
+}

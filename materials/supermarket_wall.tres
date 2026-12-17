@@ -1,0 +1,16 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://c3se8vokad1gl"]
+
+[ext_resource type="Shader" uid="uid://jw48iy1y7272" path="res://materials/supermarket_wall.gdshader" id="1_shader"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_shader")
+shader_parameter/store_wall_style = true
+shader_parameter/block_width = 0.4
+shader_parameter/block_height = 0.2
+shader_parameter/mortar_width = 0.008
+shader_parameter/block_color = Vector3(0.72, 0.7, 0.64)
+shader_parameter/mortar_color = Vector3(0.37, 0.37, 0.34)
+shader_parameter/fascia_color = Vector3(0.3, 0.12, 0.105)
+shader_parameter/baseboard_color = Vector3(0.075, 0.082, 0.083)
+shader_parameter/ceiling_tile_size = Vector2(0.6, 0.6)

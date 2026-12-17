@@ -1,0 +1,10 @@
+[gd_resource type="ShaderMaterial" load_steps=2 format=3]
+
+[ext_resource type="Shader" path="res://materials/supermarket_floor.gdshader" id="1_shader"]
+
+[resource]
+shader = ExtResource("1_shader")
+shader_parameter/tile_size = Vector2(0.65, 0.65)
+shader_parameter/tile_color = Color(0.38, 0.41, 0.43, 1)
+shader_parameter/grout_color = Color(0.16, 0.18, 0.19, 1)
+shader_parameter/grout_width = 0.025

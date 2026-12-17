@@ -1,12 +1,17 @@
 extends Light3D
 
+signal flickered
+
 @export var base_energy: float = 2.0
+@export var initial_energy: float = -1.0
 @export var min_flicker_energy: float = 0.05   # Quasi spento durante il guasto
 @export var max_flicker_energy: float = 2.8    # Leggero picco del ballast/reattore
+@export var initial_max_flicker_energy: float = -1.0
 @export var min_wait_time: float = 0.03        # Pausa minima (molto rapida per scariche)
 @export var max_wait_time: float = 1.4         # Pausa massima tra un disturbo e l'altro
 @export var burst_chance: float = 0.35         # Probabilità di fare una "raffica" di sfarfallii
 @export var is_broken_off: bool = false
+@export var fixed_when_restored: bool = true
 
 
 # Opzionale: se attivato, sposta la luce in un punto casuale dentro il negozio all'avvio
@@ -17,9 +22,12 @@ extends Light3D
 
 
 var _wait_timer: float = 0.0
-var _burst_remaining: int = 0 #nvece di fare un singolo "tic" ogni 0.06s, a volte parte una piccola raffica di 2–5 scatti rapidi (0.02–0.08s), 
+var _burst_remaining: int = 0 #Invece di fare un singolo "tic" ogni 0.06s, a volte parte una piccola raffica di 2–5 scatti rapidi (0.02–0.08s), 
 # seguita da pause lunghe e variabili (fino a 1.4s o più). Questo rompe completamente la regolarità.
 var _rng: RandomNumberGenerator = RandomNumberGenerator.new()
+var _active_base_energy: float = 0.0
+var _active_max_flicker_energy: float = 0.0
+var _fixed_after_restore := false
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -31,7 +39,9 @@ func _ready() -> void:
 			ceiling_y,
 			_rng.randf_range(room_min_xz.y, room_max_xz.y)
 		)
-	light_energy = 0.0 if is_broken_off else base_energy
+	_active_base_energy = base_energy if initial_energy < 0.0 else initial_energy
+	_active_max_flicker_energy = max_flicker_energy if initial_max_flicker_energy < 0.0 else initial_max_flicker_energy
+	light_energy = 0.0 if is_broken_off else _active_base_energy
 	_schedule_next_event(true)
 
 
@@ -39,6 +49,9 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	if is_broken_off:
 		light_energy = 0.0
+		return
+	if _fixed_after_restore:
+		light_energy = _active_base_energy
 		return
 	_wait_timer -= delta
 	if _wait_timer > 0 :
@@ -50,14 +63,15 @@ func _process(delta: float) -> void:
 		_burst_remaining -= 1
 		if _rng.randf() < 0.65:
 			# Calo improvviso o spegmimento momentaneo
-			light_energy = _rng.randf_range(min_flicker_energy, base_energy * 0.4)
+			light_energy = _rng.randf_range(min_flicker_energy, _active_base_energy * 0.4)
 		else:
 			# Breve guizzo di energia
-			light_energy = _rng.randf_range(base_energy * 0.8, max_flicker_energy)
+			light_energy = _rng.randf_range(_active_base_energy * 0.8, _active_max_flicker_energy)
+		flickered.emit()
 		_wait_timer = _rng.randf_range(0.02, 0.08)
 	else:
 		# Torniamo alla luce normale e decidiamo quando avverà il prossimo disturbo
-		light_energy = lerp(light_energy, base_energy, 0.75)
+		light_energy = lerp(light_energy, _active_base_energy, 0.75)
 		if _rng.randf() < burst_chance:
 			_burst_remaining = _rng.randi_range(2, 5)
 			_wait_timer = _rng.randf_range(0.03, 0.12)
@@ -74,4 +88,15 @@ func _schedule_next_event(is_initial: bool = false) -> void:
 func set_broken(broken: bool) -> void:
 	is_broken_off = broken
 	_burst_remaining = 0
-	light_energy = 0.0 if is_broken_off else base_energy
+	_fixed_after_restore = false
+	if is_broken_off:
+		light_energy = 0.0
+	elif fixed_when_restored:
+		_fixed_after_restore = true
+		_active_base_energy = base_energy
+		_active_max_flicker_energy = max_flicker_energy
+		light_energy = base_energy
+	else:
+		_active_base_energy = base_energy
+		_active_max_flicker_energy = max_flicker_energy
+		light_energy = base_energy

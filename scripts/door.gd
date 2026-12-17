@@ -29,6 +29,12 @@ func get_interact_prompt() -> String:
 
 func interact() -> void:
 	if is_locked:
-		# Qui potremmo far partire il suono di serratura bloccata
 		return
-	is_open = not is_open
+	set_open(not is_open)
+
+func set_open(open: bool, instant: bool = false) -> void:
+	if is_locked and open:
+		return
+	is_open = open
+	if instant and hinge != null:
+		hinge.rotation.y = deg_to_rad(open_angle_deg if is_open else 0.0)

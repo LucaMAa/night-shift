@@ -1,0 +1,24 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/cashier_counter.gd" id="1_script"]
+[ext_resource type="PackedScene" path="res://assets/models/checkout_counter.glb" id="2_model"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_counter"]
+size = Vector3(2.55, 1.1, 1.1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_register"]
+size = Vector3(0.9, 0.65, 0.8)
+
+[node name="CheckoutCounter" type="StaticBody3D"]
+script = ExtResource("1_script")
+drawer_open_offset = Vector3(0, 0, 0.38)
+
+[node name="CounterCollision" type="CollisionShape3D" parent="."]
+position = Vector3(0, 0.55, 0)
+shape = SubResource("BoxShape3D_counter")
+
+[node name="RegisterInteractionCollision" type="CollisionShape3D" parent="."]
+position = Vector3(0, 1.4, -0.1)
+shape = SubResource("BoxShape3D_register")
+
+[node name="CheckoutCounterModel" parent="." instance=ExtResource("2_model")]

@@ -5,34 +5,62 @@
 [ext_resource type="PackedScene" uid="uid://dwl2qkhbyeh8b" path="res://scenes/shelf_unit.tscn" id="1_onbp5"]
 [ext_resource type="Script" uid="uid://t8kfxpcl0mal" path="res://scripts/flicker_light.gd" id="2_lsdna"]
 [ext_resource type="PackedScene" uid="uid://b6bt5t54p3dvy" path="res://scenes/door.tscn" id="2_mgf60"]
+[ext_resource type="Shader" uid="uid://jw48iy1y7272" path="res://materials/supermarket_wall.gdshader" id="4_yj86f"]
 [ext_resource type="PackedScene" uid="uid://bp3hgsayobn8h" path="res://scenes/generator.tscn" id="5_ge4ny"]
-[ext_resource type="PackedScene" uid="uid://b0tuhiyw5akak" path="res://scenes/tall_figure.tscn" id="7_vsuwl"]
+[ext_resource type="PackedScene" uid="uid://caen52c25kqmt" path="res://scenes/shelf_cold_drinks.tscn" id="8_shelf_cold"]
+[ext_resource type="PackedScene" uid="uid://b8v07q4wp8kly" path="res://scenes/shelf_produce.tscn" id="9_shelf_produce"]
+[ext_resource type="PackedScene" path="res://scenes/shelf_snacks.tscn" id="10_shelf_snacks"]
+[ext_resource type="PackedScene" path="res://scenes/checkout_counter.tscn" id="11_checkout"]
+[ext_resource type="Material" path="res://materials/supermarket_floor.tres" id="12_floor_material"]
+[ext_resource type="PackedScene" uid="uid://couc6t03fn6kg" path="res://assets/models/road_segment_short.glb" id="12_road"]
+[ext_resource type="PackedScene" uid="uid://bol357k3hisun" path="res://assets/models/tree_variant_a.glb" id="13_tree_a"]
+[ext_resource type="Material" uid="uid://c3se8vokad1gl" path="res://materials/supermarket_wall.tres" id="13_wall_material"]
+[ext_resource type="PackedScene" uid="uid://dmassn68gt7qe" path="res://assets/models/tree_variant_b.glb" id="14_tree_b"]
+[ext_resource type="PackedScene" uid="uid://d1gcs25i4vy5c" path="res://assets/models/tree_variant_c.glb" id="15_tree_c"]
+[ext_resource type="Texture2D" uid="uid://bd8qb5tjdt2k3" path="res://assets/textures/terrain_grass.png" id="16_terrain_texture"]
+[ext_resource type="PackedScene" path="res://scenes/forest_boundary.tscn" id="17_forest_boundary"]
 
 [sub_resource type="Environment" id="Environment_dqvkf"]
 background_mode = 1
 background_color = Color(0.007843138, 0.011764706, 0.02745098, 1)
 ambient_light_source = 2
 ambient_light_color = Color(0.02745098, 0.043137256, 0.078431375, 1)
-ambient_light_energy = 0.6
+ambient_light_energy = 0.25
 volumetric_fog_enabled = true
 volumetric_fog_density = 0.015
 volumetric_fog_albedo = Color(0.023529412, 0.03529412, 0.07058824, 1)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_dqvkf"]
-albedo_color = Color(0.047058824, 0.05490196, 0.07450981, 1)
-roughness = 0.9
+albedo_color = Color(0.45863354, 0.4948799, 0.56807923, 1)
+albedo_texture = ExtResource("16_terrain_texture")
+roughness = 0.92
+uv1_scale = Vector3(8, 8, 8)
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_onbp5"]
-albedo_color = Color(0.07058824, 0.078431375, 0.101960786, 1)
-roughness = 0.5
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_fja6h"]
+render_priority = 0
+shader = ExtResource("4_yj86f")
+shader_parameter/store_wall_style = true
+shader_parameter/block_width = 0.4
+shader_parameter/block_height = 0.2
+shader_parameter/mortar_width = 0.008
+shader_parameter/block_color = Vector3(0.72, 0.7, 0.64)
+shader_parameter/mortar_color = Vector3(0.37, 0.37, 0.34)
+shader_parameter/fascia_color = Vector3(0.3, 0.12, 0.105)
+shader_parameter/baseboard_color = Vector3(0.075, 0.082, 0.083)
+shader_parameter/ceiling_tile_size = Vector2(0.6, 0.6)
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_mgf60"]
-albedo_color = Color(0.09411765, 0.101960786, 0.1254902, 1)
-roughness = 0.85
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_vq2se"]
-albedo_color = Color(0.09411765, 0.101960786, 0.1254902, 1)
-roughness = 0.85
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_0feub"]
+render_priority = 0
+shader = ExtResource("4_yj86f")
+shader_parameter/store_wall_style = false
+shader_parameter/block_width = 0.4
+shader_parameter/block_height = 0.2
+shader_parameter/mortar_width = 0.008
+shader_parameter/block_color = Vector3(0.72, 0.7, 0.64)
+shader_parameter/mortar_color = Vector3(0.37, 0.37, 0.34)
+shader_parameter/fascia_color = Vector3(0.3, 0.12, 0.105)
+shader_parameter/baseboard_color = Vector3(0.075, 0.082, 0.083)
+shader_parameter/ceiling_tile_size = Vector2(0.6, 0.6)
 
 [node name="MarketLevel" type="Node3D" unique_id=722749245]
 script = ExtResource("1_cvbmi")
@@ -56,41 +84,76 @@ use_collision = true
 size = Vector3(40, 0.2, 40)
 material = SubResource("StandardMaterial3D_dqvkf")
 
+[node name="TreeA_01" parent="Architecture/GroundAndRoad" unique_id=2009869299 instance=ExtResource("13_tree_a")]
+transform = Transform3D(0.95, 0, 0, 0, 0.95, 0, 0, 0, 0.95, -13, 0.12, 5)
+
+[node name="TreeA_04" parent="Architecture/GroundAndRoad" unique_id=1857800744 instance=ExtResource("13_tree_a")]
+transform = Transform3D(0.95, 0, 0, 0, 0.95, 0, 0, 0, 0.95, -10.143188, 0.12, -3.7583008)
+
+[node name="TreeA_03" parent="Architecture/GroundAndRoad" unique_id=227574295 instance=ExtResource("13_tree_a")]
+transform = Transform3D(0.95, 0, 0, 0, 0.95, 0, 0, 0, 0.95, -16.624664, 0.12, -6.7176514)
+
+[node name="TreeA_02" parent="Architecture/GroundAndRoad" unique_id=1886868568 instance=ExtResource("13_tree_a")]
+transform = Transform3D(0.78, 0, 0, 0, 0.78, 0, 0, 0, 0.78, -16, 0.12, -18)
+
+[node name="TreeB_01" parent="Architecture/GroundAndRoad" unique_id=972522602 instance=ExtResource("14_tree_b")]
+transform = Transform3D(1.05, 0, 0, 0, 1.05, 0, 0, 0, 1.05, 12, 0.12, -16.942993)
+
+[node name="TreeB_04" parent="Architecture/GroundAndRoad" unique_id=882497474 instance=ExtResource("14_tree_b")]
+transform = Transform3D(1.05, 0, 0, 0, 1.05, 0, 0, 0, 1.05, 16.835, 0.12, -7.3414307)
+
+[node name="TreeB_02" parent="Architecture/GroundAndRoad" unique_id=1455259131 instance=ExtResource("14_tree_b")]
+transform = Transform3D(0.88, 0, 0, 0, 0.88, 0, 0, 0, 0.88, 6.321686, 0.12, 7.671631)
+
+[node name="TreeB_03" parent="Architecture/GroundAndRoad" unique_id=730617961 instance=ExtResource("14_tree_b")]
+transform = Transform3D(0.88, 0, 0, 0, 0.88, 0, 0, 0, 0.88, 15.900116, 0.12, 3.3428955)
+
+[node name="TreeC_01" parent="Architecture/GroundAndRoad" unique_id=1318551230 instance=ExtResource("15_tree_c")]
+transform = Transform3D(1.12, 0, 0, 0, 1.12, 0, 0, 0, 1.12, 11, 0.12, 18)
+
+[node name="TreeC_02" parent="Architecture/GroundAndRoad" unique_id=1828763875 instance=ExtResource("15_tree_c")]
+transform = Transform3D(0.82, 0, 0, 0, 0.82, 0, 0, 0, 0.82, -11, 0.12, 18)
+
+[node name="RoadSegment" parent="Architecture" unique_id=51123541 instance=ExtResource("12_road")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.015, 12)
+
+[node name="ForestBoundary" parent="Architecture" unique_id=1806157631 instance=ExtResource("17_forest_boundary")]
+
 [node name="StoreFloor" type="CSGBox3D" parent="Architecture" unique_id=721337758]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.01, -8)
 use_collision = true
 size = Vector3(14, 0.22, 16)
-material = SubResource("StandardMaterial3D_onbp5")
+material = ExtResource("12_floor_material")
 
 [node name="BackWallLeft" type="CSGBox3D" parent="Architecture" unique_id=1460006483]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.1, 1.75, -16)
 use_collision = true
 size = Vector3(11.8, 3.5, 0.3)
-material = SubResource("StandardMaterial3D_mgf60")
+material = ExtResource("13_wall_material")
 
 [node name="BackWallRight" type="CSGBox3D" parent="Architecture" unique_id=1460006484]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.4, 1.75, -16)
 use_collision = true
 size = Vector3(1.2, 3.5, 0.3)
-material = SubResource("StandardMaterial3D_mgf60")
+material = ExtResource("13_wall_material")
 
 [node name="BackDoorHeader" type="CSGBox3D" parent="Architecture" unique_id=1460006485]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.3, 2.85, -16)
 use_collision = true
 size = Vector3(1, 1.3, 0.3)
-material = SubResource("StandardMaterial3D_mgf60")
+material = ExtResource("13_wall_material")
 
 [node name="LeftWall" type="CSGBox3D" parent="Architecture" unique_id=672392086]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, 1.75, -8)
 use_collision = true
 size = Vector3(0.3, 3.5, 16.3)
-material = SubResource("StandardMaterial3D_mgf60")
+material = ExtResource("13_wall_material")
 
 [node name="RightWall" type="CSGBox3D" parent="Architecture" unique_id=917990465]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 1.75, -8)
 use_collision = true
 size = Vector3(0.3, 3.5, 16.3)
-material = SubResource("StandardMaterial3D_mgf60")
+material = ExtResource("13_wall_material")
 
 [node name="FrontWallWithOpening" type="CSGCombiner3D" parent="Architecture" unique_id=1908387009]
 
@@ -98,72 +161,78 @@ material = SubResource("StandardMaterial3D_mgf60")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 1.75, 0.05)
 use_collision = true
 size = Vector3(6, 3.5, 0.2)
-material = SubResource("StandardMaterial3D_mgf60")
+material = ExtResource("13_wall_material")
 
 [node name="FrontWallRight" type="CSGBox3D" parent="Architecture" unique_id=212831664]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 1.75, 0)
 use_collision = true
 size = Vector3(6, 3.5, 0.3)
-material = SubResource("StandardMaterial3D_mgf60")
+material = ExtResource("13_wall_material")
 
 [node name="FrontHeader" type="CSGBox3D" parent="Architecture" unique_id=373227425]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.85, 0)
 use_collision = true
 size = Vector3(2, 1.3, 0.3)
-material = SubResource("StandardMaterial3D_mgf60")
+material = SubResource("ShaderMaterial_fja6h")
 
 [node name="Roof" type="CSGBox3D" parent="Architecture" unique_id=2032837857]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 3.65, -8)
 use_collision = true
 size = Vector3(14.6, 0.3, 16.6)
-material = SubResource("StandardMaterial3D_vq2se")
+material = SubResource("ShaderMaterial_0feub")
 
 [node name="AislesAndProps" type="Node3D" parent="." unique_id=624368080]
 
-[node name="ShelfUnitLeft" parent="AislesAndProps" unique_id=621089895 instance=ExtResource("1_onbp5")]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -6.5, 0, -5)
+[node name="ShelfProduce2" parent="AislesAndProps" unique_id=111009992 instance=ExtResource("9_shelf_produce")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, -10)
 
-[node name="ShelfUnitLeft2" parent="AislesAndProps" unique_id=1582867093 instance=ExtResource("1_onbp5")]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -6.5, 0, -8.5)
+[node name="ShelfProduce" parent="AislesAndProps" unique_id=748521795 instance=ExtResource("9_shelf_produce")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -6.5, 0, -2.5)
 
-[node name="ShelfUnitLeft3" parent="AislesAndProps" unique_id=1743100694 instance=ExtResource("1_onbp5")]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -6.5, 0, -13)
+[node name="ShelfColdDrinks" parent="AislesAndProps" unique_id=2121843945 instance=ExtResource("8_shelf_cold")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.75, 0, -15.5)
 
-[node name="ShelfUnitLeft4" parent="AislesAndProps" unique_id=535786270 instance=ExtResource("1_onbp5")]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -6.5, 0, -11)
+[node name="ShelfColdDrinks2" parent="AislesAndProps" unique_id=455944464 instance=ExtResource("8_shelf_cold")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.165, 0, -15.5)
 
-[node name="ShelfUnitLeft5" parent="AislesAndProps" unique_id=713383768 instance=ExtResource("1_onbp5")]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -6.5, 0, -12)
+[node name="ShelfSnacks6" parent="AislesAndProps" unique_id=1692695140 instance=ExtResource("10_shelf_snacks")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.426, 0, -15.5)
 
-[node name="ShelfUnitCentralLeft" parent="AislesAndProps" unique_id=1491323978 instance=ExtResource("1_onbp5")]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -2.2, 0, -7)
+[node name="ShelfColdDrinks3" parent="AislesAndProps" unique_id=1674525544 instance=ExtResource("8_shelf_cold")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.382, 0, -15.5)
 
-[node name="ShelfUnitCentral2Left" parent="AislesAndProps" unique_id=238520257 instance=ExtResource("1_onbp5")]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -2.2, 0, -10)
+[node name="ShelfColdDrinks4" parent="AislesAndProps" unique_id=86467752 instance=ExtResource("8_shelf_cold")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.998, 0, -15.5)
 
-[node name="ShelfUnitRight" parent="AislesAndProps" unique_id=1556985309 instance=ExtResource("1_onbp5")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 6.4, 0, -5)
+[node name="ShelfSnacks" parent="AislesAndProps" unique_id=1883380487 instance=ExtResource("10_shelf_snacks")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 6.495304, 0, -4.609006)
 
-[node name="ShelfUnitRight2" parent="AislesAndProps" unique_id=1298687842 instance=ExtResource("1_onbp5")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 6.4, 0, -8.5)
+[node name="ShelfSnacks2" parent="AislesAndProps" unique_id=1120303237 instance=ExtResource("10_shelf_snacks")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 6.495304, 0, -6.253476)
 
-[node name="ShelfUnitRight3" parent="AislesAndProps" unique_id=1050987568 instance=ExtResource("1_onbp5")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 6.4, 0, -9.5)
+[node name="ShelfSnacks3" parent="AislesAndProps" unique_id=1291273837 instance=ExtResource("10_shelf_snacks")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 6.495304, 0, -12.70091)
 
-[node name="ShelfUnitRight4" parent="AislesAndProps" unique_id=992929729 instance=ExtResource("1_onbp5")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 6.4, 0, -13)
+[node name="ShelfUnit" parent="AislesAndProps" unique_id=621089895 instance=ExtResource("1_onbp5")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, -9)
 
-[node name="ShelfUnitBack" parent="AislesAndProps" unique_id=923500088 instance=ExtResource("1_onbp5")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0, -15.4)
+[node name="ShelfUnit2" parent="AislesAndProps" unique_id=1751169658 instance=ExtResource("1_onbp5")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, -8)
 
-[node name="ShelfUnitBack2" parent="AislesAndProps" unique_id=1929998211 instance=ExtResource("1_onbp5")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.5, 0, -15.4)
+[node name="ShelfUnit3" parent="AislesAndProps" unique_id=1258465497 instance=ExtResource("1_onbp5")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, -7)
 
-[node name="ShelfUnitBack3" parent="AislesAndProps" unique_id=421552616 instance=ExtResource("1_onbp5")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 0, -15.4)
+[node name="ShelfUnit4" parent="AislesAndProps" unique_id=1209071747 instance=ExtResource("1_onbp5")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, -6)
 
-[node name="ShelfUnitBack4" parent="AislesAndProps" unique_id=832638300 instance=ExtResource("1_onbp5")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 0, -15.4)
+[node name="ShelfSnacks4" parent="AislesAndProps" unique_id=787966610 instance=ExtResource("10_shelf_snacks")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -6.5, 0, -12)
+
+[node name="ShelfSnacks5" parent="AislesAndProps" unique_id=193832187 instance=ExtResource("10_shelf_snacks")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -6.5, 0, -10)
+
+[node name="CheckoutCounter" parent="AislesAndProps" unique_id=2020595439 instance=ExtResource("11_checkout")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.607994, 0, -1.8459473)
 
 [node name="Lightning" type="Node3D" parent="." unique_id=1599578360]
 
@@ -171,26 +240,45 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 0, -15.4)
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -6.425, 3, -3.255)
 light_color = Color(1, 0.9490196, 0.8392157, 1)
 light_energy = 3.0
-shadow_enabled = true
 omni_range = 10.0
 script = ExtResource("2_lsdna")
+base_energy = 3.0
+initial_energy = 0.28
+max_flicker_energy = 3.5
+initial_max_flicker_energy = 0.72
+is_broken_off = true
 
 [node name="CeilingLight_02" type="OmniLight3D" parent="Lightning" unique_id=2083690385]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 6.62, 3, -4.5)
 light_color = Color(1, 0.9490196, 0.8392157, 1)
 light_energy = 3.0
-shadow_enabled = true
 omni_range = 10.0
 script = ExtResource("2_lsdna")
+base_energy = 3.0
+initial_energy = 0.36
+max_flicker_energy = 3.5
+initial_max_flicker_energy = 0.82
+is_broken_off = true
+fixed_when_restored = false
 
 [node name="CeilingLight_03" type="OmniLight3D" parent="Lightning" unique_id=564251820]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 5.805, 3, -15.07)
 light_color = Color(1, 0.9490196, 0.8392157, 1)
 light_energy = 3.0
-shadow_enabled = true
 omni_range = 10.0
 script = ExtResource("2_lsdna")
 base_energy = 2.5
+is_broken_off = true
+fixed_when_restored = false
+
+[node name="CeilingLight_04" type="OmniLight3D" parent="Lightning" unique_id=2035300645]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -5.8867726, 3, -15.07)
+light_color = Color(1, 0.9490196, 0.8392157, 1)
+light_energy = 3.0
+omni_range = 10.0
+script = ExtResource("2_lsdna")
+base_energy = 2.5
+is_broken_off = true
 
 [node name="Player" parent="." unique_id=1801318763 instance=ExtResource("1_dceyy")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, 4)
@@ -214,9 +302,3 @@ transform = Transform3D(1.8, 0, 0, 0, 1.8, 0, 0, 0, 1.8, -2, 0, -16.5)
 
 [node name="Generator" parent="Generator" unique_id=715402862 instance=ExtResource("5_ge4ny")]
 flicker_lights_parent_path = NodePath("../../Lightning")
-
-[node name="TallFigure" type="Node3D" parent="." unique_id=1573346086]
-
-[node name="TallFigure" parent="TallFigure" unique_id=929779746 instance=ExtResource("7_vsuwl")]
-player_path = NodePath("../../Player")
-min_interval = 4.0
